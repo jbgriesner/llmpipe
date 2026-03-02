@@ -1,0 +1,18 @@
+package llmpipe:transform@0.1.0;
+
+interface types {
+    record document {
+        id: string,
+        content: string,
+        source-path: string,
+        mime-type: string,
+        metadata: list<tuple<string, string>>,
+    }
+}
+
+world transform-plugin {
+    use types.{document};
+
+    export setup: func(config: string) -> result<_, string>;
+    export transform: func(doc: document) -> result<list<document>, string>;
+}

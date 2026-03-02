@@ -1,0 +1,20 @@
+[package]
+name = "llmpipe-transform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+llmpipe-core = { workspace = true }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+scraper = { workspace = true }
+pulldown-cmark = { workspace = true }
+pdf-extract = { workspace = true }
+unicode-normalization = { workspace = true }
+mime_guess = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }

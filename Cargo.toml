@@ -1,0 +1,77 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/llmpipe-core",
+    "crates/llmpipe-config",
+    "crates/llmpipe-ingest",
+    "crates/llmpipe-transform",
+    "crates/llmpipe-chunk",
+    "crates/llmpipe-embed",
+    "crates/llmpipe-sink",
+    "crates/llmpipe-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.49", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde-saphyr = "0.0.20"
+
+# Error handling
+thiserror = "2.0"
+anyhow = "1.0"
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+
+# Utilities
+uuid = { version = "1.21", features = ["v4", "serde"] }
+async-trait = "0.1"
+
+# CLI
+clap = { version = "4.5", features = ["derive", "env"] }
+indicatif = "0.18"
+
+# HTTP client
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+
+# Tokenizer
+tiktoken-rs = "0.9"
+
+# Qdrant
+qdrant-client = "1.16"
+
+# Filesystem
+walkdir = "2.5"
+glob = "0.3"
+mime_guess = "2.0"
+
+# Parsing
+scraper = "0.25"
+pulldown-cmark = "0.13"
+pdf-extract = "0.10"
+
+# Text processing
+unicode-normalization = "0.1"
+
+# Retry
+backoff = { version = "0.4", features = ["tokio"] }
+
+# Internal crates
+llmpipe-core = { path = "crates/llmpipe-core" }
+llmpipe-config = { path = "crates/llmpipe-config" }
+llmpipe-ingest = { path = "crates/llmpipe-ingest" }
+llmpipe-transform = { path = "crates/llmpipe-transform" }
+llmpipe-chunk = { path = "crates/llmpipe-chunk" }
+llmpipe-embed = { path = "crates/llmpipe-embed" }
+llmpipe-sink = { path = "crates/llmpipe-sink" }

@@ -1,0 +1,38 @@
+pipeline:
+  id: "docs-rag"
+  version: "1.0"
+
+source:
+  type: filesystem
+  path: ./docs
+  glob: "**/*.{md,html,txt}"
+  recursive: true
+
+steps:
+  - name: parse
+    type: parser
+    format: auto
+
+  - name: normalize
+    type: normalizer
+
+  - name: chunk
+    type: chunker
+    strategy: token-aware
+    max_tokens: 512
+    overlap: 50
+    encoding: cl100k_base
+
+  - name: embed
+    type: embedder
+    provider: openai-compatible
+    base_url: "${OPENAI_BASE_URL}"
+    model: text-embedding-ada-002
+    batch_size: 32
+    api_key_env: OPENAI_API_KEY
+
+  - name: index
+    type: sink
+    backend: qdrant
+    url: "http://localhost:6333"
+    collection: docs
